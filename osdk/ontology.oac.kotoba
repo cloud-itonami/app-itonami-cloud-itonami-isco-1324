@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-1324
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.supplydistributionmanagement.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-1324")
+  (:iri-base "https://itonami.cloud/ns/supply-distribution-management#")
+
+  (class :supply-distribution-management/SkuInventoryRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:supply-distribution-management/DomainGovernedArtifact])
+    (:primary-key :supply-distribution-management/entityId)
+    (:required [:supply-distribution-management/entityId :supply-distribution-management/skuCode :supply-distribution-management/onHandQuantity :supply-distribution-management/approvedCarrierIds :supply-distribution-management/lastUpdated :supply-distribution-management/isHazardous])
+    (:invariant "allocationProposal.requestedQuantity <= skuInventoryRecord.onHandQuantity")
+    (:meaning "Hard invariant enforcing that proposed allocation quantity must not exceed registered on-hand stock."))
+
+  (class :supply-distribution-management/CarrierProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:supply-distribution-management/DomainGovernedArtifact])
+    (:primary-key :supply-distribution-management/entityId)
+    (:required [:supply-distribution-management/entityId :supply-distribution-management/carrierCode :supply-distribution-management/carrierName :supply-distribution-management/isApproved :supply-distribution-management/approvalDate :supply-distribution-management/operationalRegion])
+    (:invariant "allocationProposal.proposedCarrierId IN skuInventoryRecord.approvedCarrierIds")
+    (:meaning "Hard invariant enforcing that the proposed carrier must be a member of the SKU's approved carrier set."))
+
+  (class :supply-distribution-management/AllocationProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:supply-distribution-management/DomainGovernedArtifact])
+    (:primary-key :supply-distribution-management/entityId)
+    (:required [:supply-distribution-management/entityId :supply-distribution-management/proposalId :supply-distribution-management/requestedQuantity :supply-distribution-management/proposedCarrierId :supply-distribution-management/status :supply-distribution-management/submittedAt])
+    (:invariant "auditLedgerEntry.isImmutable == true AND no auditLedgerEntry is ever modified after creation")
+    (:meaning "Ensures all state transitions are recorded in an append-only audit ledger."))
+
+  (class :supply-distribution-management/GovernanceDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:supply-distribution-management/DomainGovernedArtifact])
+    (:primary-key :supply-distribution-management/entityId)
+    (:required [:supply-distribution-management/entityId :supply-distribution-management/decisionId :supply-distribution-management/decisionOutcome :supply-distribution-management/rationale :supply-distribution-management/decidedAt :supply-distribution-management/requiresEscalation])
+    (:invariant "allocationProposal.status == 'approved' IFF governanceDecision.decisionOutcome == 'approve'")
+    (:meaning "Requires human governance decision before any allocation can be committed."))
+
+  (class :supply-distribution-management/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:supply-distribution-management/DomainGovernedArtifact])
+    (:primary-key :supply-distribution-management/entityId)
+    (:required [:supply-distribution-management/entityId :supply-distribution-management/entryId :supply-distribution-management/actionType :supply-distribution-management/actorId :supply-distribution-management/occurredAt :supply-distribution-management/isImmutable])
+    (:invariant "blueprint.robotics == false")
+    (:meaning "Confirms this ISCO-08 1324 occupation is cognitive management work with no robotics eligibility."))
+
+  (class :supply-distribution-management/DistributionRoute
+    (:extends [:kotoba/Resource])
+    (:implements [:supply-distribution-management/DomainGovernedArtifact])
+    (:primary-key :supply-distribution-management/entityId)
+    (:required [:supply-distribution-management/entityId :supply-distribution-management/routeId :supply-distribution-management/originWarehouse :supply-distribution-management/destinationRegion :supply-distribution-management/estimatedTransitDays :supply-distribution-management/isActive])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A defined distribution route connecting a SKU to a carrier for fulfillment."))
+
+  (relation :supply-distribution-management/skuHasApprovedCarrier
+    (:from :supply-distribution-management/SkuInventoryRecord)
+    (:to :supply-distribution-management/CarrierProfile)
+    (:foreign-key :supply-distribution-management/entityId))
+
+  (relation :supply-distribution-management/allocationTargetsSku
+    (:from :supply-distribution-management/AllocationProposal)
+    (:to :supply-distribution-management/SkuInventoryRecord)
+    (:foreign-key :supply-distribution-management/entityId))
+
+  (relation :supply-distribution-management/allocationAssignedToCarrier
+    (:from :supply-distribution-management/AllocationProposal)
+    (:to :supply-distribution-management/CarrierProfile)
+    (:foreign-key :supply-distribution-management/entityId))
+
+  (relation :supply-distribution-management/decisionGovernsAllocation
+    (:from :supply-distribution-management/GovernanceDecision)
+    (:to :supply-distribution-management/AllocationProposal)
+    (:foreign-key :supply-distribution-management/entityId))
+
+  (relation :supply-distribution-management/routeConnectsSkuToCarrier
+    (:from :supply-distribution-management/DistributionRoute)
+    (:to :supply-distribution-management/CarrierProfile)
+    (:foreign-key :supply-distribution-management/entityId))
+
+  (action :supply-distribution-management/propose-allocation
+    (:target :supply-distribution-management/AllocationProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new allocation proposal for a SKU and carrier, validating stock arithmetic and carrier membership."))
+
+  (action :supply-distribution-management/approve-allocation
+    (:target :supply-distribution-management/GovernanceDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a governance approval decision for a pending allocation proposal."))
+
+  (action :supply-distribution-management/reject-allocation
+    (:target :supply-distribution-management/GovernanceDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a governance rejection decision with rationale for a pending allocation proposal."))
+
+  (action :supply-distribution-management/register-carrier-approval
+    (:target :supply-distribution-management/CarrierProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Grant or revoke carrier approval status for a carrier profile."))
+
+  (action :supply-distribution-management/update-sku-stock
+    (:target :supply-distribution-management/SkuInventoryRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Update the on-hand quantity for a SKU inventory record."))
+
+  (action :supply-distribution-management/activate-distribution-route
+    (:target :supply-distribution-management/DistributionRoute)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activate or deactivate a distribution route for operational use."))
+
+)
