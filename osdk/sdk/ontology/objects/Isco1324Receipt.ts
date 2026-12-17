@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CarrierProfile } from './CarrierProfile.js';
-import type { AllocationProposal } from './AllocationProposal.js';
+import type { Isco1324SchemeEntry } from './Isco1324SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SkuInventoryRecord {
+export namespace Isco1324Receipt {
   export type PropertyKeys =
-    | 'approvedCarrierIds'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isHazardous'
-    | 'lastUpdated'
-    | 'onHandQuantity'
-    | 'skuCode'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly approvedCarriers: CarrierProfile.ObjectSet;
-    readonly skuRecord: $SingleLinkAccessor<AllocationProposal>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco1324SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApprovedCarrierIds'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly approvedCarrierIds: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +58,6 @@ export namespace SkuInventoryRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,27 +70,39 @@ export namespace SkuInventoryRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsHazardous'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isHazardous: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'ReceiptId'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'OnHandQuantity'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly onHandQuantity: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SkuCode'
+     *   display name: 'RootCid'
      */
-    readonly skuCode: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace SkuInventoryRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SkuInventoryRecord, SkuInventoryRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco1324Receipt, Isco1324Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SkuInventoryRecord.Props = keyof SkuInventoryRecord.Props,
-  > = $Osdk.Instance<SkuInventoryRecord, OPTIONS, K>;
+    K extends keyof Isco1324Receipt.Props = keyof Isco1324Receipt.Props,
+  > = $Osdk.Instance<Isco1324Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SkuInventoryRecord.Props = keyof SkuInventoryRecord.Props,
+    K extends keyof Isco1324Receipt.Props = keyof Isco1324Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SkuInventoryRecord extends $ObjectTypeDefinition {
+export interface Isco1324Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SkuInventoryRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco1324Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SkuInventoryRecord.ObjectSet;
-    props: SkuInventoryRecord.Props;
-    linksType: SkuInventoryRecord.Links;
-    strictProps: SkuInventoryRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'SkuInventoryRecord';
-    description: 'A registered stock-keeping unit with on-hand quantity and approved carrier set.';
-    displayName: 'SKU Inventory Record';
+    objectSet: Isco1324Receipt.ObjectSet;
+    props: Isco1324Receipt.Props;
+    linksType: Isco1324Receipt.Links;
+    strictProps: Isco1324Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco1324Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-1324.';
+    displayName: 'ISCO-1324 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface SkuInventoryRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      approvedCarriers: $ObjectMetadata.Link<CarrierProfile, true>;
-      skuRecord: $ObjectMetadata.Link<AllocationProposal, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco1324SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApprovedCarrierIds'
+       *   display name: 'CanonicalTargetId'
        */
-      approvedCarrierIds: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +193,6 @@ export interface SkuInventoryRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,27 +205,39 @@ export interface SkuInventoryRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsHazardous'
+       *   display name: 'OntologyVerificationState'
        */
-      isHazardous: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'ReceiptId'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OnHandQuantity'
+       *   display name: 'RepositoryAnchorId'
        */
-      onHandQuantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SkuCode'
+       *   display name: 'RootCid'
        */
-      skuCode: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface SkuInventoryRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.SkuInventoryRecord';
+    rid: 'ri.Isco1324Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SkuInventoryRecord = {
+export const Isco1324Receipt = {
   type: 'object',
-  apiName: 'SkuInventoryRecord',
+  apiName: 'Isco1324Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SkuInventoryRecord',
+    rid: 'ri.Isco1324Receipt',
   },
-} satisfies SkuInventoryRecord & { internalDoNotUseMetadata: { rid: string } } as SkuInventoryRecord;
+} satisfies Isco1324Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco1324Receipt;
