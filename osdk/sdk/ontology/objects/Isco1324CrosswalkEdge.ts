@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SkuInventoryRecord } from './SkuInventoryRecord.js';
-import type { CarrierProfile } from './CarrierProfile.js';
-import type { GovernanceDecision } from './GovernanceDecision.js';
+import type { Isco1324ConceptNode } from './Isco1324ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,28 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AllocationProposal {
+export namespace Isco1324CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'proposalId'
-    | 'proposedCarrierId'
-    | 'requestedQuantity'
-    | 'status'
-    | 'submittedAt'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly allocationProposal: $SingleLinkAccessor<GovernanceDecision>;
-    readonly allocationProposals: SkuInventoryRecord.ObjectSet;
-    readonly carrierAllocations: CarrierProfile.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco1324ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -48,15 +58,15 @@ export namespace AllocationProposal {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -72,33 +82,33 @@ export namespace AllocationProposal {
     /**
      *   property status: active
      *
-     *   display name: 'ProposalId'
+     *   display name: 'MappingRelation'
      */
-    readonly proposalId: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposedCarrierId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly proposedCarrierId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestedQuantity'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requestedQuantity: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'TargetConceptCode'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmittedAt'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly submittedAt: $PropType['timestamp'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,35 +124,35 @@ export namespace AllocationProposal {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AllocationProposal, AllocationProposal.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco1324CrosswalkEdge, Isco1324CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AllocationProposal.Props = keyof AllocationProposal.Props,
-  > = $Osdk.Instance<AllocationProposal, OPTIONS, K>;
+    K extends keyof Isco1324CrosswalkEdge.Props = keyof Isco1324CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco1324CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AllocationProposal.Props = keyof AllocationProposal.Props,
+    K extends keyof Isco1324CrosswalkEdge.Props = keyof Isco1324CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AllocationProposal extends $ObjectTypeDefinition {
+export interface Isco1324CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AllocationProposal';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco1324CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AllocationProposal.ObjectSet;
-    props: AllocationProposal.Props;
-    linksType: AllocationProposal.Links;
-    strictProps: AllocationProposal.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'AllocationProposal';
-    description: 'A proposed stock allocation from a SKU to a carrier for distribution.';
-    displayName: 'Allocation Proposal';
+    objectSet: Isco1324CrosswalkEdge.ObjectSet;
+    props: Isco1324CrosswalkEdge.Props;
+    linksType: Isco1324CrosswalkEdge.Links;
+    strictProps: Isco1324CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco1324CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-1324 concepts to external registries.';
+    displayName: 'ISCO-1324 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,20 +160,30 @@ export interface AllocationProposal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      allocationProposal: $ObjectMetadata.Link<GovernanceDecision, false>;
-      allocationProposals: $ObjectMetadata.Link<SkuInventoryRecord, true>;
-      carrierAllocations: $ObjectMetadata.Link<CarrierProfile, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco1324ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +193,15 @@ export interface AllocationProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,33 +217,33 @@ export interface AllocationProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProposalId'
+       *   display name: 'MappingRelation'
        */
-      proposalId: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposedCarrierId'
+       *   display name: 'OntologyVerificationState'
        */
-      proposedCarrierId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestedQuantity'
+       *   display name: 'RepositoryAnchorId'
        */
-      requestedQuantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'TargetConceptCode'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmittedAt'
+       *   display name: 'TargetSchemeCode'
        */
-      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,21 +257,21 @@ export interface AllocationProposal extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.AllocationProposal';
+    rid: 'ri.Isco1324CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AllocationProposal = {
+export const Isco1324CrosswalkEdge = {
   type: 'object',
-  apiName: 'AllocationProposal',
+  apiName: 'Isco1324CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AllocationProposal',
+    rid: 'ri.Isco1324CrosswalkEdge',
   },
-} satisfies AllocationProposal & { internalDoNotUseMetadata: { rid: string } } as AllocationProposal;
+} satisfies Isco1324CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco1324CrosswalkEdge;
